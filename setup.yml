@@ -1,0 +1,25 @@
+---
+- name: Basic Ansible Configuration Setup
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install Apache2
+      apt:
+        name: apache2
+        state: present
+
+    - name: Start Apache service
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Create a sample HTML file
+      copy:
+        content: "<html><body style='background-color:yellow;'><h1>Welcome to my first Ansible Automation page </h1></body></html>"
+        dest: /var/www/html/index.html
